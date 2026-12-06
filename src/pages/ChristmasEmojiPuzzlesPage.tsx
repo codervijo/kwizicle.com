@@ -111,6 +111,7 @@ export default function ChristmasEmojiPuzzlesPage() {
         <RelatedLinks
           links={[
             { to: "/emoji-puzzles", label: "All emoji puzzles with answers" },
+            { to: "/emoji-pictionary", label: "Emoji pictionary game rules and rounds" },
             { to: "/emoji-puzzles-for-kids", label: "Emoji puzzles for kids" },
           ]}
         />

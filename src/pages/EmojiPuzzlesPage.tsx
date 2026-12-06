@@ -17,7 +17,7 @@ import {
 const SECTIONS: PuzzleSection[] = [
   {
     id: "compound-words",
-    title: "Easy: compound words",
+    title: "Easy emoji word puzzles: compound words",
     intro: <p>Two emoji, two halves of one word. Say each picture out loud and push the words together.</p>,
     puzzles: [
       { emoji: "🌞🌻", answer: "Sunflower", reads: "🌞 sun + 🌻 flower" },
@@ -88,7 +88,7 @@ const SECTIONS: PuzzleSection[] = [
   },
   {
     id: "hard",
-    title: "Hard: sound-alikes and hidden words",
+    title: "Hard emoji puzzles: sound-alikes (rebus)",
     intro: (
       <p>
         The hardest emoji puzzles use pictures for their <em>sound</em>, not their meaning: 👁️ can
@@ -204,6 +204,8 @@ export default function EmojiPuzzlesPage() {
 
         <RelatedLinks
           links={[
+            { to: "/emoji-pictionary", label: "Emoji pictionary — party rounds and rules" },
+            { to: "/emoji-movie-quiz", label: "Emoji movie quiz — 30 more movies" },
             { to: "/emoji-puzzles-for-kids", label: "Easy emoji puzzles for kids" },
             { to: "/christmas-emoji-puzzles", label: "Christmas emoji puzzles with answers" },
             { to: "/archive", label: "Past daily emoji math puzzles and answers" },

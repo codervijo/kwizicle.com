@@ -30,6 +30,8 @@ function writeSitemap(dir: string) {
     { loc: "/emoji-puzzles", changefreq: "monthly", priority: "0.9" },
     { loc: "/emoji-puzzles-for-kids", changefreq: "monthly", priority: "0.8" },
     { loc: "/christmas-emoji-puzzles", changefreq: "yearly", priority: "0.7" },
+    { loc: "/emoji-pictionary", changefreq: "monthly", priority: "0.8" },
+    { loc: "/emoji-movie-quiz", changefreq: "monthly", priority: "0.8" },
     { loc: "/archive", changefreq: "daily", priority: "0.8" },
     ...pastPuzzleDates().map(d => ({ loc: `/answer/${d}`, changefreq: "yearly", priority: "0.5", lastmod: d })),
   ];
@@ -83,6 +85,8 @@ export default defineConfig(({ mode }) => ({
         "/emoji-puzzles",
         "/emoji-puzzles-for-kids",
         "/christmas-emoji-puzzles",
+        "/emoji-pictionary",
+        "/emoji-movie-quiz",
         "/archive",
         ...pastPuzzleDates().map(d => `/answer/${d}`),
         // noindex utility shells — must exist as files because unknown paths

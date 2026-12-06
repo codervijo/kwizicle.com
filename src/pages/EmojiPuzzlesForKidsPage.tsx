@@ -107,6 +107,7 @@ export default function EmojiPuzzlesForKidsPage() {
         <RelatedLinks
           links={[
             { to: "/emoji-puzzles", label: "All emoji puzzles with answers" },
+            { to: "/emoji-movie-quiz", label: "Emoji movie quiz" },
             { to: "/christmas-emoji-puzzles", label: "Christmas emoji puzzles" },
           ]}
         />

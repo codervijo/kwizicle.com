@@ -10,6 +10,8 @@ import NotFound from "@/pages/NotFound";
 import EmojiPuzzlesPage from "@/pages/EmojiPuzzlesPage";
 import EmojiPuzzlesForKidsPage from "@/pages/EmojiPuzzlesForKidsPage";
 import ChristmasEmojiPuzzlesPage from "@/pages/ChristmasEmojiPuzzlesPage";
+import EmojiPictionaryPage from "@/pages/EmojiPictionaryPage";
+import EmojiMovieQuizPage from "@/pages/EmojiMovieQuizPage";
 import { ArchivePage, PuzzleByDatePage, AnswerByDatePage } from "@/pages/ArchivePages";
 import { NoIndexPage } from "@/components/NoIndexPage";
 
@@ -33,6 +35,8 @@ export const routes: RouteRecord[] = [
       { path: "emoji-puzzles", element: <EmojiPuzzlesPage /> },
       { path: "emoji-puzzles-for-kids", element: <EmojiPuzzlesForKidsPage /> },
       { path: "christmas-emoji-puzzles", element: <ChristmasEmojiPuzzlesPage /> },
+      { path: "emoji-pictionary", element: <EmojiPictionaryPage /> },
+      { path: "emoji-movie-quiz", element: <EmojiMovieQuizPage /> },
 
       // Legacy paths → their replacements (the daily game moved to the
       // homepage; how-to-play merged into /emoji-math-puzzle).

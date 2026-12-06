@@ -160,6 +160,12 @@ export default function HomePage() {
           <Link to="/emoji-puzzles" className="text-primary underline">
             Word emoji puzzles — movies, idioms &amp; more &rarr;
           </Link>
+          <Link to="/emoji-pictionary" className="text-primary underline">
+            Emoji pictionary game &rarr;
+          </Link>
+          <Link to="/emoji-movie-quiz" className="text-primary underline">
+            Emoji movie quiz &rarr;
+          </Link>
           <Link to="/archive" className="text-primary underline">
             Past daily puzzles &amp; answers &rarr;
           </Link>
