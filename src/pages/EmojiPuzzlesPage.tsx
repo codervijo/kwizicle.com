@@ -155,6 +155,13 @@ export default function EmojiPuzzlesPage() {
           or a saying — work out what it is, then tap <strong>Show answer</strong> to check and see
           how every emoji reads. They start easy and get harder as you scroll.
         </p>
+        <p>
+          Teaching a class? There&rsquo;s a free{" "}
+          <a href="/printables/emoji-puzzles-with-answers.pdf" className="text-primary underline">
+            printable PDF of emoji puzzles with an answer key
+          </a>{" "}
+          — 20 emoji word puzzles and 6 emoji math puzzles on three A4 pages.
+        </p>
 
         <section className="flex flex-col gap-2">
           <h2 className="text-lg font-heading font-bold">How to read an emoji puzzle</h2>

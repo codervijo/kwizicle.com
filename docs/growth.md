@@ -154,3 +154,23 @@ https://search.google.com/search-console directly.
   or the pages compete with each other. At review, check whether `/` earns
   impressions on "emoji puzzle" specifically (vs the long-tail pages) — that's
   the signal this fix worked, not just total-impressions-up.
+
+## 2026-12-06 — v1: crawl hygiene + word-type emoji puzzle pages to reach 1k impressions/mo
+- **Status:** active
+- **KPI:** GSC impressions per 28 days (target ≥ 1,000); indexed URLs (via
+  `lamill project seo kwizicle.com --deep`).
+- **Baseline (2026-12-06):** 4 imp / 0 clicks (28d); 1 of 193 sitemap URLs
+  indexed, 15 discovered-not-crawled, 177 unknown; DR 0.
+- **Diagnosis:** "emoji puzzle(s)" searchers want word-type puzzles (Ahrefs
+  parent topic *emoji pictionary*; SERP all video); the math-only cluster
+  is ≈ 250 global searches/mo, so it can't reach 1k. Whole "emoji puzzles"
+  cluster = 1.2K US / 2.0K global; adjacent *emoji pictionary* 1,000, *emoji
+  movie quiz* 210 (both with text pages ranking).
+- **Action:** `6649e3c` real 404s, noindex utility shells, 301 legacy paths;
+  `96f231c` + `bc4bacd` five word-type pages (`/emoji-puzzles`,
+  `/emoji-puzzles-for-kids`, `/christmas-emoji-puzzles`, `/emoji-pictionary`,
+  `/emoji-movie-quiz`) linked from `/`; v1.E backlink targets in
+  `docs/backlinks.md`. Daily rebuild broken (0/42 runs; `CF_DEPLOY_HOOK_URL`
+  unset) — operator action.
+- **Review:** 2027-01-06 — indexed count for the five new pages, impressions
+  on their target queries.

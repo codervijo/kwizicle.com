@@ -90,6 +90,13 @@ export default function EmojiPuzzlesForKidsPage() {
           together. 🧀 cheese and 🍔 burger make <em>cheeseburger</em>. Try it on the first one
           before peeking.
         </p>
+        <p>
+          For the classroom or a rainy day, download the{" "}
+          <a href="/printables/emoji-puzzles-with-answers.pdf" className="text-primary underline">
+            printable emoji puzzles worksheet (PDF, with answers)
+          </a>
+          .
+        </p>
 
         <PuzzleSections sections={SECTIONS} />
 
