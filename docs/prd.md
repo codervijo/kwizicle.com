@@ -37,8 +37,9 @@ last_updated: 2026-10-23
 | Version | Theme | Acceptance |
 |---|---|---|
 | **v0** | private launch with seeded bank | Daily puzzle, extras mode, deployed to Cloudflare, switching seams in place |
-| **v1** | kwizpy as source of truth | Generator emits the web's schema directly; year of puzzles pre-published; ad-hoc importer retired |
-| **v2** | TBD — depends on pitch | — |
+| **v1** | SEO growth to 1k impressions/mo | ≥ 1,000 GSC impressions in a 28-day window; most sitemap URLs indexed |
+| **v2** | kwizpy as source of truth | Generator emits the web's schema directly; year of puzzles pre-published; ad-hoc importer retired |
+| **v3** | TBD — depends on pitch | — |
 
 ## 5. Phases
 
@@ -50,9 +51,14 @@ last_updated: 2026-10-23
 | **v0.D** *(built)* | daily content through 2026-12-31 | Claude-authored (generator kept outside the repo; output committed as data) — 237 dated puzzles in the existing v3 asset-name schema: **backfill** 2026-05-09 → 2026-10-22 (167) + **forward-fill** 2026-10-23 → 2026-12-31 (70) into `public/data/puzzles/` · batch validator (unique solution, integer answer = `answer`, `target` appears in equations, every asset name in `assets.ts`, no back-to-back repeats of an asset pair) · difficulty mix across the week · no puzzle reuses the safety-net or SEO-page examples (🥝/🥕, 🍔/🐶, the blog's six) · end-of-data alert so the daily never silently falls back again · expand `assets.ts` vocabulary so 237 days don't cycle 10 glyphs |
 | **v0.E** *(built)* | wake archive routes | Prerender `/archive` + `/answer/:date` for every past date (build-date cutoff; today/future never prerendered or revealed) · per-date title/meta/canonical · answer page = equations + answer + worked explanation + prev/next + "play it" link · `/puzzle/:date` playable via `<PuzzleGame>` with session-only state (never touches streak/stats), client-only, not in sitemap · sitemap generated at build from puzzle data (replaces static `public/sitemap.xml`) · archive linked from homepage |
 | **v0.F** *(built)* | daily rebuild | Scheduled GitHub Actions workflow (12:15 UTC — just after the previous day ends in every timezone) POSTs a Cloudflare Workers Builds deploy hook so `/archive`, `/answer/<date>` and the sitemap advance daily without a push · hook URL stored as GitHub secret `CF_DEPLOY_HOOK_URL` · manual `workflow_dispatch` trigger · response parsed, failures surfaced in the run log |
-| **v1.A** | adopt kwizpy | Coordinate sibling repo to emit our schema (asset names + `target` + `result` + `difficulty`) · drop `abstractVars.ts` once kwizpy emits asset names directly · scheduled bulk publish |
-| **v1.B** | pipeline polish | Solvability validator · difficulty curve · 2027+ puzzles pre-published · automation/cron for daily emit |
-| **v2.x** | TBD | — |
+| **v1.A** *(done)* | growth plan lock | Goal: 1k impressions/mo. Data (2026-12-06): 1/193 URLs indexed, 4 imp/28d, DR 0. Ahrefs "emoji puzzles" cluster = 121 kw, 1.2K US / 2.0K global SV; the two biggest terms (*emoji puzzles* 700, *…with answers* 80) have parent topic *emoji pictionary* = word-type intent; math-only terms ≈ 250 global → math-only can't reach 1k. Decision: structural fixes first, then add word-type emoji puzzle pages alongside the math game |
+| **v1.B** | crawl health | ✓ real 404s, noindex utility shells, 301 legacy paths (`6649e3c`) · fix stalled daily rebuild (no deploy 2026-11-09 → 12-06) · request indexing for key pages |
+| **v1.C** | depth + internal links | Thicken `/answer/*` (median 72 words → step-by-step solution + related puzzles) · month hubs for the archive · cross-links between answer pages, archive and content pages (median 3 internal links → 11+) |
+| **v1.D** *(in progress)* | word-type keyword pages | ✓ `/emoji-puzzles` (49 puzzles), `/emoji-puzzles-for-kids` (19), `/christmas-emoji-puzzles` (16), linked from `/`; math blog page retitled to *emoji math puzzles with answers* to stop cannibalisation · next: pages for *emoji puzzles (with answers)*, *emoji puzzles for kids*, *emoji word/rebus puzzles*, *hard emoji puzzles*, seasonal (*christmas emoji puzzles*) — many puzzles per page, reveal-on-click answers |
+| **v1.E** | authority | Directory, teacher-resource and community listings to move DR off 0 |
+| **v2.A** | adopt kwizpy | Coordinate sibling repo to emit our schema (asset names + `target` + `result` + `difficulty`) · drop `abstractVars.ts` once kwizpy emits asset names directly · scheduled bulk publish |
+| **v2.B** | pipeline polish | Solvability validator · difficulty curve · 2027+ puzzles pre-published · automation/cron for daily emit |
+| **v3.x** | TBD | — |
 
 ## 6. Open questions
 

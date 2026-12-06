@@ -90,8 +90,20 @@ export default function HomePage() {
           </p>
           <p className="text-muted-foreground">
             Kwizicle is the math kind of emoji puzzle: the emoji are hidden
-            <em> numbers</em> you solve for. It is not an emoji-guessing or
-            rebus puzzle where the emoji spell out a word or phrase.
+            <em> numbers</em> you solve for. Looking for the word kind, where
+            the emoji spell out a word, movie or phrase? Try our{" "}
+            <Link to="/emoji-puzzles" className="text-primary underline">
+              emoji puzzles with answers
+            </Link>
+            , the{" "}
+            <Link to="/emoji-puzzles-for-kids" className="text-primary underline">
+              easy ones for kids
+            </Link>{" "}
+            or this year&rsquo;s{" "}
+            <Link to="/christmas-emoji-puzzles" className="text-primary underline">
+              Christmas emoji puzzles
+            </Link>
+            .
           </p>
         </div>
 
@@ -143,7 +155,10 @@ export default function HomePage() {
             to="/blog/emoji-puzzles-with-answers"
             className="text-primary underline"
           >
-            Emoji puzzles with answers &rarr;
+            Emoji math puzzles with answers &rarr;
+          </Link>
+          <Link to="/emoji-puzzles" className="text-primary underline">
+            Word emoji puzzles — movies, idioms &amp; more &rarr;
           </Link>
           <Link to="/archive" className="text-primary underline">
             Past daily puzzles &amp; answers &rarr;

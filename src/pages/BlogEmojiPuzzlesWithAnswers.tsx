@@ -87,15 +87,16 @@ function Equation({ parts }: { parts: Part[] }) {
   );
 }
 
-// /blog/emoji-puzzles-with-answers — target: "emoji puzzles with answers" /
-// "emoji puzzle examples". Fully prerendered; the equations render as real
+// /blog/emoji-puzzles-with-answers — target: "emoji math puzzles with
+// answers" (retitled in v1.D; the word-type "emoji puzzles with answers"
+// intent now belongs to /emoji-puzzles — slug kept, page was never indexed). Fully prerendered; the equations render as real
 // emoji text (crawlable) and each answer sits in a native <details> so readers
 // can try first.
 export default function BlogEmojiPuzzlesWithAnswers() {
   return (
     <div className="flex flex-col flex-1 px-4 py-6 max-w-md mx-auto">
       <Head>
-        <title>6 Emoji Puzzles With Answers (Examples to Try)</title>
+        <title>6 Emoji Math Puzzles With Answers (Worked Examples)</title>
         <meta
           name="description"
           content="Six free emoji math puzzles with answers — worked examples from easy to tricky. Solve the emoji equations, then reveal the answer and the step-by-step working."
@@ -106,7 +107,7 @@ export default function BlogEmojiPuzzlesWithAnswers() {
         />
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Kwizicle" />
-        <meta property="og:title" content="6 Emoji Puzzles With Answers (Examples to Try)" />
+        <meta property="og:title" content="6 Emoji Math Puzzles With Answers (Worked Examples)" />
         <meta
           property="og:description"
           content="Six free emoji math puzzles with answers and worked solutions, from easy to tricky."
@@ -124,7 +125,7 @@ export default function BlogEmojiPuzzlesWithAnswers() {
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <h1 className="text-2xl font-heading font-bold mx-auto pr-9 text-center">
-          Emoji Puzzles With Answers
+          Emoji Math Puzzles With Answers
         </h1>
       </div>
 

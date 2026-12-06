@@ -7,6 +7,9 @@ import BlogEmojiPuzzlesWithAnswers from "@/pages/BlogEmojiPuzzlesWithAnswers";
 import StatsPage from "@/pages/StatsPage";
 import ExtrasPage from "@/pages/ExtrasPage";
 import NotFound from "@/pages/NotFound";
+import EmojiPuzzlesPage from "@/pages/EmojiPuzzlesPage";
+import EmojiPuzzlesForKidsPage from "@/pages/EmojiPuzzlesForKidsPage";
+import ChristmasEmojiPuzzlesPage from "@/pages/ChristmasEmojiPuzzlesPage";
 import { ArchivePage, PuzzleByDatePage, AnswerByDatePage } from "@/pages/ArchivePages";
 import { NoIndexPage } from "@/components/NoIndexPage";
 
@@ -25,6 +28,11 @@ export const routes: RouteRecord[] = [
       { index: true, element: <HomePage /> },
       { path: "emoji-math-puzzle", element: <EmojiMathPuzzlePage /> },
       { path: "blog/emoji-puzzles-with-answers", element: <BlogEmojiPuzzlesWithAnswers /> },
+
+      // Word-type emoji puzzles (v1.D) — hub + leaves.
+      { path: "emoji-puzzles", element: <EmojiPuzzlesPage /> },
+      { path: "emoji-puzzles-for-kids", element: <EmojiPuzzlesForKidsPage /> },
+      { path: "christmas-emoji-puzzles", element: <ChristmasEmojiPuzzlesPage /> },
 
       // Legacy paths → their replacements (the daily game moved to the
       // homepage; how-to-play merged into /emoji-math-puzzle).
