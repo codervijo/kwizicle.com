@@ -8,11 +8,15 @@ import StatsPage from "@/pages/StatsPage";
 import ExtrasPage from "@/pages/ExtrasPage";
 import NotFound from "@/pages/NotFound";
 import { ArchivePage, PuzzleByDatePage, AnswerByDatePage } from "@/pages/ArchivePages";
+import { NoIndexPage } from "@/components/NoIndexPage";
 
 // Route table for vite-react-ssg (data router). The content pages, /archive
 // and /answer/<date> for past days are prerendered at build time — see
-// vite.config.ts `ssgOptions.includedRoutes`. Every other route stays
-// client-side-rendered and is served via Cloudflare's SPA fallback.
+// vite.config.ts `ssgOptions.includedRoutes`. Utility routes (/stats, /extras,
+// /puzzle/:date, 404) are prerendered too, as noindex shells, because
+// Cloudflare returns a real 404 for any path without a file
+// (wrangler.jsonc not_found_handling: "404-page"). /today and /how-to-play
+// are 301s in public/_redirects; the <Navigate>s below only cover in-app nav.
 export const routes: RouteRecord[] = [
   {
     path: "/",
@@ -27,12 +31,12 @@ export const routes: RouteRecord[] = [
       { path: "today", element: <Navigate to="/" replace /> },
       { path: "how-to-play", element: <Navigate to="/emoji-math-puzzle" replace /> },
 
-      { path: "extras", element: <ExtrasPage /> },
-      { path: "stats", element: <StatsPage /> },
+      { path: "extras", element: <NoIndexPage title="Extra Puzzles — Kwizicle">{() => <ExtrasPage />}</NoIndexPage> },
+      { path: "stats", element: <NoIndexPage title="Your Stats — Kwizicle">{() => <StatsPage />}</NoIndexPage> },
 
-      // Archive (see src/pages/ArchivePages.tsx). /puzzle/:date is client-only.
+      // Archive (see src/pages/ArchivePages.tsx). /puzzle/:date is a noindex replay.
       { path: "archive", element: <ArchivePage /> },
-      { path: "puzzle/:date", element: <PuzzleByDatePage /> },
+      { path: "puzzle/:date", element: <NoIndexPage title="Replay a Past Puzzle — Kwizicle">{() => <PuzzleByDatePage />}</NoIndexPage> },
       { path: "answer/:date", element: <AnswerByDatePage /> },
 
       { path: "*", element: <NotFound /> },

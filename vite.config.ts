@@ -20,8 +20,8 @@ function pastPuzzleDates(): string[] {
     .sort();
 }
 
-// Sitemap = exactly the prerendered routes; anything client-only (/today,
-// /extras, /stats, /puzzle/:date) is deliberately absent.
+// Sitemap = exactly the indexable prerendered routes; the noindex utility
+// shells (/extras, /stats, /puzzle/:date, /404) are deliberately absent.
 function writeSitemap(dir: string) {
   const urls: { loc: string; changefreq: string; priority: string; lastmod?: string }[] = [
     { loc: "/", changefreq: "daily", priority: "1.0" },
@@ -68,9 +68,9 @@ export default defineConfig(({ mode }) => ({
     dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query"],
   },
   // vite-react-ssg: prerender the content pages plus the archive and one
-  // answer page per past day. The daily game and every other route stay
-  // client-side-rendered and are served via Cloudflare's SPA fallback
-  // (wrangler.jsonc not_found_handling).
+  // answer page per past day, plus noindex shells for the utility routes and
+  // 404.html. Anything not prerendered returns a real 404 (wrangler.jsonc
+  // not_found_handling: "404-page") — no SPA fallback, no soft-404s.
   ssgOptions: {
     includedRoutes() {
       return [
@@ -79,6 +79,12 @@ export default defineConfig(({ mode }) => ({
         "/blog/emoji-puzzles-with-answers",
         "/archive",
         ...pastPuzzleDates().map(d => `/answer/${d}`),
+        // noindex utility shells — must exist as files because unknown paths
+        // now 404 (wrangler.jsonc). "/404" renders the catch-all → 404.html.
+        "/stats",
+        "/extras",
+        ...pastPuzzleDates().map(d => `/puzzle/${d}`),
+        "/404",
       ];
     },
     onFinished(dir) {
